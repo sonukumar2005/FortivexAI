@@ -1,0 +1,31 @@
+Company Name: TechNova AI
+
+Services:
+1. AI Chatbot Development
+2. Business Process Automation
+3. AI Voice Agent Development
+4. Customer Support Automation
+
+Pricing:
+Starter Plan: $99 per month
+Professional Plan: $299 per month
+Enterprise Plan: Custom pricing
+
+Professional Plan Features:
+- AI chatbot
+- Customer support automation
+- Lead management
+- Basic analytics
+
+Enterprise Plan Features:
+- Custom AI agents
+- Advanced integrations
+- Dedicated support
+- Custom analytics
+
+Appointment:
+Sales consultation is available Monday to Friday.
+Customers can request a 30-minute consultation.
+
+Contact:
+sales@technova.example
