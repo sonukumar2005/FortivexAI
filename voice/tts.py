@@ -5,7 +5,7 @@ def generate_voice(text, output_path="data/response.mp3"):
 
     speech = gTTS(
         text=text,
-        lang="en"
+        lang="en"   
     )
 
     speech.save(output_path)

@@ -3,11 +3,11 @@ from dotenv import load_dotenv
 
 load_dotenv()
 
-GROQ_API_KEY = os.getenv("GROQ_API_KEY")
-GROQ_MODEL = os.getenv(
-    "GROQ_MODEL",
-    "llama-3.3-70b-versatile"
-)
+COHERE_API_KEY = os.getenv("COHERE_API_KEY")
+COHERE_MODEL = os.getenv("COHERE_MODEL")
 
-if not GROQ_API_KEY:
-    raise ValueError("GROQ_API_KEY is missing in .env")
+if not COHERE_API_KEY:
+    raise ValueError("COHERE_API_KEY is missing in .env")
+
+if not COHERE_MODEL:
+    raise ValueError("COHERE_MODEL is missing in .env")

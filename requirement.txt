@@ -9,3 +9,4 @@ faster-whisper
 gTTS
 requests
 python-multipart
+av==18.1.0

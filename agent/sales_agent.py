@@ -1,17 +1,19 @@
 
-from groq import Groq
-from app.config import GROQ_API_KEY, GROQ_MODEL
+import cohere
+
+from app.config import COHERE_API_KEY, COHERE_MODEL
 from agent.prompts import SALES_SYSTEM_PROMPT
 from rag.retriever import retrieve_context
 
-client = Groq(api_key=GROQ_API_KEY)
+# Initialize Cohere client
+client = cohere.ClientV2(api_key=COHERE_API_KEY)
 
 def generate_sales_response(message: str, history=None):
 
-    # Retrieve relevant company information using RAG
+    # 1. Retrieve relevant company information using RAG
     context = retrieve_context(message)
 
-    # Prepare previous conversation
+    # 2. Prepare conversation history
     history = history or []
 
     messages = [
@@ -25,14 +27,18 @@ def generate_sales_response(message: str, history=None):
             Company Knowledge:
             {context}
 
-            Use this knowledge to answer.
-            Do not invent company information.
+            Instructions:
+            - Answer using the company knowledge.
+            - Do not invent company information.
+            - Be polite and conversational.
+            - Understand customer requirements.
             """
         }
     ]
 
-    # Add conversation history
+    # 3. Add previous conversation
     for item in history:
+
         if ": " in item:
             role, content = item.split(": ", 1)
 
@@ -42,18 +48,19 @@ def generate_sales_response(message: str, history=None):
                     "content": content
                 })
 
-    # Add current customer message
+    # 4. Add current customer message
     messages.append({
         "role": "user",
         "content": message
     })
 
-    # Generate response using Groq
-    response = client.chat.completions.create(
-        model=GROQ_MODEL,
+    # 5. Generate response using Cohere
+    response = client.chat(
+        model=COHERE_MODEL,
         messages=messages,
         temperature=0.4,
-        max_completion_tokens=300
+        max_tokens=300
     )
 
-    return response.choices[0].message.content.strip()
+    # 6. Return AI response
+    return response.message.content[0].text.strip()
